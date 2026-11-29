@@ -436,6 +436,38 @@
                 width: 100%;
             }
         }
+
+        /* CLEAN MOBILE NAVIGATION & BADGE WRAPPING */
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px;
+    }
+    .matrix-nav {
+        gap: 8px 10px;
+        font-size: 10px;
+    }
+    .matrix-nav span {
+        display: none; /* hides the // slashes on small screens so links form clean pills */
+    }
+    .matrix-nav a {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-muted);
+        padding: 5px 9px;
+        border-radius: 4px;
+    }
+    .item-header .item-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .price-tag {
+        margin-left: 0;
+    }
+    .tier-badge {
+        margin-left: 0;
+    }
+}
+
     </style>
 </head>
 <body>
