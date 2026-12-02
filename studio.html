@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Moore Signal Archive™ — Creative Studio & Independent Press</title>
+  <style>
+    :root {
+      --bg-void: #05070b;
+      --bg-elevated: #0c1018;
+      --bg-card: rgba(16, 21, 33, 0.78);
+      --bg-panel: rgba(21, 28, 44, 0.85);
+      --gold: #fbbf24;
+      --gold-bright: #fde68a;
+      --gold-dim: #b45309;
+      --orange-pop: #ea580c;
+      --text-main: #f9fafb;
+      --text-body: #d1d5db;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(251, 191, 36, 0.42);
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      padding: 0 20px 80px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251, 191, 36, 0.11), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 45%, rgba(234, 88, 12, 0.07), transparent 70%),
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 82% 12%, rgba(251,191,36,0.75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.45) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 72%, rgba(234,88,12,0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 84%, rgba(255,255,255,0.4) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 32%, rgba(251,191,36,0.5) 50%, transparent 100%);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 22px;
+      margin-top: 20px;
+      background: rgba(10, 14, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links a.nav-pill {
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.nav-pill:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, rgba(19, 25, 40, 0.92) 0%, rgba(11, 15, 24, 0.96) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 48px 44px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(251, 191, 36, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(234, 88, 12, 0.5);
+      background: rgba(234, 88, 12, 0.12);
+      color: #fdba74;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 740px;
+      margin-bottom: 30px;
+      line-height: 1.72;
+    }
+
+    .hero p strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+      color: #090b10;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.4);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-bright);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+
+    /* 2-Column Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 24px rgba(251, 191, 36, 0.08);
+    }
+
+    .card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 28px;
+      border: 1.5px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(22, 29, 46, 0.92) 0%, rgba(13, 17, 28, 0.96) 100%);
+      padding: 30px 32px;
+    }
+
+    .card.featured .featured-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 18px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .pill.orange {
+      background: rgba(234, 88, 12, 0.16);
+      color: #fdba74;
+      border-color: rgba(234, 88, 12, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .card.featured h3 {
+      font-size: 1.45rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.62;
+    }
+
+    /* Visual Preview Stage */
+    .preview-stage {
+      position: relative;
+      min-height: 176px;
+      background: radial-gradient(circle at center, #141d30 0%, #070a10 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover .preview-stage {
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .preview-stage img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card.featured .preview-stage img {
+      height: 230px;
+    }
+
+    .card:hover .preview-stage img {
+      transform: scale(1.03);
+    }
+
+    .preview-stage.image-only {
+      padding: 0;
+    }
+
+    .preview-tag {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+
+    /* Glowing Orb for Layers of the Heart */
+    .signal-orb {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fcd34d, #ea580c 65%, #1e1b4b 100%);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.5);
+      animation: orbPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: color 0.15s ease;
+    }
+
+    .card-link span.price {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-link:hover {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    /* Split Showcase (Art Hunt & Press) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .panel-box h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-box p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.62;
+    }
+
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .link-list li {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .link-list li:hover {
+      background: rgba(251, 191, 36, 0.05);
+      border-color: rgba(251, 191, 36, 0.25);
+    }
+
+    .link-list a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .link-list a:hover {
+      color: var(--gold-bright);
+    }
+
+    .link-list span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* NYT Mini-Doc Monitor Frame */
+    .monitor-frame {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #090d14;
+      margin-bottom: 18px;
+      display: block;
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .monitor-frame:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .monitor-bar {
+      background: #0d121a;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff453a;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #ff453a;
+      animation: pulseRec 1.5s infinite ease-in-out;
+    }
+
+    .monitor-screen {
+      position: relative;
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .monitor-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .monitor-frame:hover .monitor-screen img {
+      transform: scale(1.03);
+    }
+
+    .play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(12, 16, 24, 0.88);
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 15px;
+      padding-left: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .monitor-frame:hover .play-badge {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--gold);
+      color: #090b10;
+    }
+
+    /* Commissions & Orbital Showpiece Banner */
+    .commission-box {
+      background: linear-gradient(145deg, rgba(21, 28, 44, 0.92) 0%, rgba(12, 16, 24, 0.96) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .commission-box h3 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.32;
+      color: var(--gold-bright);
+    }
+
+    .commission-box p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .booking-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .booking-note strong {
+      color: var(--text-main);
+    }
+
+    .showpiece-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-void);
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .showpiece-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .showpiece-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .showpiece-caption {
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border-subtle);
+      background: #0a0e17;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer strong {
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .footer a:hover {
+      color: var(--gold-bright);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        border-radius: 16px;
+        padding: 12px 16px;
+      }
+      .hero {
+        padding: 30px 22px;
+      }
+      .card.featured,
+      .card-grid,
+      .split-grid,
+      .commission-box {
+        grid-template-columns: 1fr;
+      }
+      .card.featured {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>The Moore Signal Archive™</span>
+      </div>
+      <div class="nav-links">
+        <a href="#labs">Interactive Labs</a>
+        <a href="#press">Books &amp; Poetry</a>
+        <a href="#exhibitions">Art Hunt &amp; Press</a>
+        <a href="#commissions">Commissions</a>
+        <a href="https://bio.site/mooresignal" target="_blank" rel="noopener" class="nav-pill">Studio Hub ↗</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">The Moore Signal Archive™ • Creative Studio &amp; Press</div>
+      <h1>Big Ideas &amp; Quiet Beauty, <span>Made Playful.</span></h1>
+      <p>
+        Founded by Angela N. Moore, <strong>The Moore Signal Archive</strong> is a creative studio and independent press dedicated to making difficult concepts feel approachable. We turn intimidating subjects—like space physics, chess, coding, and finance—into playful games and visual guides, alongside short poetry, comics, and free art hidden in neighborhoods as part of a real-world treasure hunt.
+      </p>
+      <div class="hero-actions">
+        <a href="#labs" class="btn-primary">Explore Interactive Labs ↓</a>
+        <a href="https://amazon.com" target="_blank" rel="noopener" class="btn-secondary">Browse Print Catalog →</a>
+      </div>
+    </header>
+
+    <section id="labs">
+      <div class="section-header">
+        <span class="section-kicker">01 // Play &amp; Explore</span>
+        <h2>Interactive Labs &amp; Games</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="card featured">
+          <div class="featured-content">
+            <div>
+              <span class="pill orange">★ Flagship Experience</span>
+              <h3>From Sirius to the Sun™</h3>
+              <p>
+                Warp through a rotating 3D starfield pairing original space haiku with over 4,000 citizen-science astronomy observations. Select captures are slated for Blue Origin spaceflight.
+              </p>
+            </div>
+            <a href="https://cyber-chic.github.io/cosmos/universe" target="_blank" rel="noopener" class="card-link">
+              <span class="price">[ $0.00 ]</span>
+              <span>Launch 3D Cosmos →</span>
+            </a>
+          </div>
+          <a href="https://cyber-chic.github.io/cosmos/universe" target="_blank" rel="noopener" class="preview-stage image-only">
+            <img src="https://githubusercontent.com" alt="From Sirius to the Sun 3D cosmos and haiku interface">
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Visual Strategy</span>
+            <h3>Winning Chess on Autopilot™</h3>
+            <p>
+              Cancel early board chaos without memorizing opening theory. Practice a repeatable 6-step pawn shell with live gold-square guides, Coffee Shop AI, and Couch Co-op.
+            </p>
+          </div>
+          <a href="https://cyber-chic.github.io/autopilot-chess/" target="_blank" rel="noopener" class="preview-stage" aria-label="Launch Winning Chess on Autopilot">
+            <div style="display: grid; grid-template-columns: repeat(4, 24px); grid-template-rows: repeat(4, 24px); border: 1px solid #475569; border-radius: 3px; overflow: hidden; box-shadow: 0 0 20px rgba(217, 119, 6, 0.25);">
+              <div style="background:#1e293b;"></div><div style="background:#334155;"></div><div style="background:#1e293b;"></div><div style="background:#334155;"></div>
+              <div style="background:#334155;"></div><div style="background:#d97706;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;">♙</div><div style="background:#334155;"></div><div style="background:#d97706;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;">♙</div>
+              <div style="background:#d97706;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;">♙</div><div style="background:#334155;"></div><div style="background:#d97706;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;">♙</div><div style="background:#334155;"></div>
+              <div style="background:#334155;"></div><div style="background:#1e293b;color:#fde68a;font-size:13px;display:flex;align-items:center;justify-content:center;">♘</div><div style="background:#334155;color:#fde68a;font-size:13px;display:flex;align-items:center;justify-content:center;">♗</div><div style="background:#1e293b;color:#fde68a;font-size:13px;display:flex;align-items:center;justify-content:center;">♔</div>
+            </div>
+            <span class="preview-tag">AUTOPILOT_CHESS // GPS_ACTIVE</span>
+          </a>
+          <a href="https://cyber-chic.github.io/autopilot-chess/" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ $0.00 ]</span>
+            <span>Launch Trainer →</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Space Physics</span>
+            <h3>Photon Engine Space Lab</h3>
+            <p>
+              Fire blasts of light to propel a zero-fuel spacecraft across the cosmos and watch Newtonian momentum build in real time.
+            </p>
+          </div>
+          <a href="https://cyber-chic.github.io/cosmos/rocket-game" target="_blank" rel="noopener" class="preview-stage" aria-label="Launch Photon Engine Space Lab">
+            <svg width="52" height="76" viewBox="0 0 64 96" aria-hidden="true">
+              <polygon points="32,6 18,32 46,32" fill="#ea580c"/>
+              <rect x="18" y="32" width="28" height="38" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+              <polygon points="18,52 6,72 18,68" fill="#ea580c"/>
+              <polygon points="46,52 58,72 46,68" fill="#ea580c"/>
+              <circle cx="32" cy="44" r="6" fill="#0f131c" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="27" y1="74" x2="21" y2="88" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <line x1="32" y1="74" x2="32" y2="92" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="37" y1="74" x2="43" y2="88" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="preview-tag">PHOTON_ENGINE // THRUST_ACTIVE</span>
+          </a>
+          <a href="https://cyber-chic.github.io/cosmos/rocket-game" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ $0.00 ]</span>
+            <span>Launch Space Lab →</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Beginner Coding</span>
+            <h3>Wizard Coding: Happy Cat™</h3>
+            <p>
+              Download a single-file pet trivia game, open it in Notepad, and follow plain-English notes to customize your own browser quiz—zero setup required.
+            </p>
+          </div>
+          <a href="https://cyber-chic.github.io/happycat/home" target="_blank" rel="noopener" class="preview-stage" aria-label="Get Happy Cat Coding Starter Kit">
+            <div style="border: 1.5px solid #f59e0b; background: #151b26; border-radius: 10px; padding: 12px 22px; text-align: center; box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);">
+              <div style="font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">ฅ^•ﻌ•^ฅ</div>
+              <div style="font-family: var(--font-mono); font-size: 10px; color: #f0f6fc; letter-spacing: 0.06em;">&lt;details&gt; SPELL_ACTIVE &lt;/details&gt;</div>
+            </div>
+            <span class="preview-tag">HAPPY_CAT // NOTEPAD_READY</span>
+          </a>
+          <a href="https://cyber-chic.github.io/happycat/home" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ $0.00 ]</span>
+            <span>Get Starter Kit →</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Audio &amp; Verse</span>
+            <h3>Layers of the Heart</h3>
+            <p>
+              Listen to original ambient sound loops paired with an evolving poetry setlist—select verses are inked onto physical art hidden in galleries worldwide.
+            </p>
+          </div>
+          <a href="https://cyber-chic.github.io/poetry-through-play/" target="_blank" rel="noopener" class="preview-stage" aria-label="Enter Layers of the Heart Live Broadcast">
+            <div class="signal-orb"></div>
+            <span class="preview-tag">MOORE_SIGNAL // VOL. 01</span>
+          </a>
+          <a href="https://cyber-chic.github.io/poetry-through-play/" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ $0.00 ]</span>
+            <span>Live Broadcast →</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="press">
+      <div class="section-header">
+        <span class="section-kicker">02 // Independent Press</span>
+        <h2>Books, Comics &amp; Visual Guides</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="card featured">
+          <div class="featured-content">
+            <div>
+              <span class="pill orange">Comics &amp; Print</span>
+              <h3>Official Print Catalog</h3>
+              <p>
+                Collect our MS Paint social-development comics (<em>Truth, 30% Off™</em>), poetry books, and upcoming pocket manuals featured in our global art hunt.
+              </p>
+            </div>
+            <a href="https://amazon.com" target="_blank" rel="noopener" class="card-link">
+              <span class="price">[ SHOP ]</span>
+              <span>Purchase Books →</span>
+            </a>
+          </div>
+          <a href="https://amazon.com" target="_blank" rel="noopener" class="preview-stage image-only">
+            <img src="img/comics.jpg" alt="Truth, 30% Off comic volumes by Angela N. Moore">
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Poetry &amp; Journals</span>
+            <h3>Angie’s Poetry &amp; Published Verse</h3>
+            <p>
+              Explore published poetry collections and journal features from <em>The Literary Yard</em>, <em>Rue Scribe</em>, and <em>The Drabble</em>.
+            </p>
+          </div>
+          <a href="https://poetry.blog" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ ARCHIVE ]</span>
+            <span>Read Poetry Blog →</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Money Made Simple</span>
+            <h3>Bubblegum Finance</h3>
+            <p>
+              A curated, plain-English index of accessible financial literacy resources designed to demystify saving and investing.
+            </p>
+          </div>
+          <a href="https://github.io" target="_blank" rel="noopener" class="card-link">
+            <span class="price">[ $0.00 ]</span>
+            <span>Explore Resource Index →</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="exhibitions">
+      <div class="section-header">
+        <span class="section-kicker">03 // Community &amp; Recognition</span>
+        <h2>The Treasure Hunt &amp; Studio Press</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel-box">
+          <div>
+            <span class="pill orange">Earth &amp; Orbit</span>
+            <h3>Sidewalk Drops &amp; The Moving Key</h3>
+            <p>
+              Guided by one rule—<strong>Kindness is Currency</strong>—we seed hand-signed books, miniature art, and poetry tokens inside Free Little Art Galleries worldwide, alongside a traveling metallic Encryption Key on Geocaching. Finders keep the art and pass along one quiet act of kindness.
+            </p>
+          </div>
+          <ul class="link-list">
+            <li>
+              <a href="https://freelittleartgalleries.art" target="_blank" rel="noopener">The Heart of the Project ↗</a>
+              <span>Origin story on Free Little Art Galleries</span>
+            </li>
+            <li>
+              <a href="https://github.io" target="_blank" rel="noopener">Spacebound Exhibition Catalogue ↗</a>
+              <span>Orbital art manifests &amp; CT Tech Week gallery debut</span>
+            </li>
+            <li>
+              <a href="https://github.io" target="_blank" rel="noopener">Earthbound Artifact &amp; Coin Ledger ↗</a>
+              <span>Track hidden gallery tokens &amp; unlock full poems</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-box">
+          <div>
+            <a href="https://youtu.be" target="_blank" rel="noopener" class="monitor-frame">
+              <div class="monitor-bar">
+                <span><span class="rec-dot"></span>MINI-DOC // STUDIO ETHOS</span>
+                <span>00:01:29</span>
+              </div>
+              <div class="monitor-screen">
+                <img src="img/NYTIMES.png" alt="Angela N. Moore featured in The New York Times T Brand Studio mini-doc">
+                <div class="play-badge">▶</div>
+              </div>
+            </a>
+
+            <span class="pill">Media &amp; Honors</span>
+            <h3>Press Features &amp; Founder Milestones</h3>
+            <p>
+              Directed by Angela N. Moore—Rare Book &amp; Manuscript Library professional by day, studio founder by night—combining early financial literacy with open-access art.
+            </p>
+          </div>
+          <ul class="link-list">
+            <li>
+              <a href="https://youtu.be" target="_blank" rel="noopener">The New York Times • T Brand Studio ↗</a>
+              <span>National ad campaign feature on early financial independence</span>
+            </li>
+            <li>
+              <a href="https://luma.com" target="_blank" rel="noopener">Ely Center of Contemporary Art • CT Tech Week ↗</a>
+              <span>Interactive citizen-science &amp; poetry pop-up</span>
+            </li>
+            <li>
+              <a href="https://lifeasahuman.com" target="_blank" rel="noopener">Westfair Milli Award for Innovation ↗</a>
+              <span>Honored for Beal’s Conjecture research &amp; <em>Truth, 30% Off</em></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="commissions">
+      <div class="section-header">
+        <span class="section-kicker">04 // Commissions &amp; Bookings</span>
+        <h2>Honor-System Haiku &amp; Press Inquiries</h2>
+      </div>
+
+      <div class="commission-box">
+        <div>
+          <span class="pill orange">// THE HONOR SYSTEM // PROPOSE YOUR PRICE</span>
+          <h3>Tell Me the Value... of My Words Within Your Ears</h3>
+          <p>
+            Commission a custom 3-line haiku tied to a star or cosmic landmark for inclusion in <em>From Sirius to the Sun™</em> and upcoming space exhibitions.
+          </p>
+          <p class="booking-note">
+            <strong>Bookings &amp; Press:</strong> Media interviews, signings, and speaking engagements are managed through <strong>The Moore Signal Archive LLC</strong>.
+          </p>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a href="mailto:themoorearchive@proton.me?subject=Archive%20Inquiry%20-%20Honor%20System%20Commission" class="btn-primary">Request a Haiku</a>
+            <a href="https://github.io" target="_blank" rel="noopener" class="btn-secondary">Fellowship Framework</a>
+          </div>
+        </div>
+
+        <a href="https://crunchlabs.com" target="_blank" rel="noopener" class="showpiece-card">
+          <img src="img/rocket.jpeg" alt="Conceptual satellite broadcast render over the Pyramids of Giza">
+          <div class="showpiece-caption">
+            <span>ORBITAL BROADCAST OVER GIZA</span>
+            <span>🛰 TRACK →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>© 2026 The Moore Signal Archive LLC</strong> • Glastonbury, CT • <em>Kindness is Currency</em>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.io" target="_blank" rel="noopener">Open Letter to the Future</a>
+        <span>•</span>
+        <a href="https://github.io" target="_blank" rel="noopener">Studio Fellowship</a>
+        <span>•</span>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub (@Cyber-Chic)</a>
+        <span>•</span>
+        <a href="mailto:themoorearchive@proton.me">themoorearchive@proton.me</a>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
