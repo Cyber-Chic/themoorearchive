@@ -1,255 +1,461 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Moore Signal Archive™ — Earthbound Drops &amp; Artifact Registry</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #07090e;
-      --card: #0e131f;
-      --border: rgba(251, 191, 36, 0.25);
-      --gold: #fbbf24;
-      --orange: #f97316;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #06080d;
+      --surface: rgba(14, 18, 28, 0.85);
+      --border: rgba(230, 198, 135, 0.24);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #e6c687;
+      --accent-bright: #fcd34d;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.08), transparent 40%),
-                  radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.07), transparent 45%),
-                  var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      padding: 28px 16px 56px;
+      background:
+        radial-gradient(circle at 18% 6%, rgba(239, 68, 68, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(251, 191, 36, 0.10) 0%, transparent 46%),
+        var(--bg);
+      color: var(--text-main);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 2.25rem 1.25rem 5rem;
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      padding: 2rem 0 2.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
     .eyebrow {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
     }
+
     h1 {
-      font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800;
-      letter-spacing: -0.02em; margin-bottom: 6px;
-    }
-    .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
-    .nav-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
-    }
-    .nav-pill {
-      text-decoration: none; font-size: 0.8rem; font-weight: 700;
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.1); border: 1px solid var(--border);
-      color: var(--gold); transition: 0.2s;
-    }
-    .nav-pill:hover { background: rgba(251, 191, 36, 0.2); }
-
-    /* Quick Finder Box */
-    .finder-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px 20px; margin-bottom: 28px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
-    }
-    .finder-item {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px; padding: 14px;
-    }
-    .finder-item h2 { font-size: 0.92rem; color: var(--gold); margin-bottom: 4px; }
-    .finder-item p { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
-    .btn-link {
-      display: inline-block; text-decoration: none; font-size: 0.78rem; font-weight: 700;
-      padding: 6px 12px; border-radius: 6px;
-      background: var(--gold); color: #07090e;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
     }
 
-    .section-label {
-      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--orange); margin: 28px 0 12px;
+    .subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
     }
 
-    /* Accordion Cards */
-    details {
-      background: var(--card); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px; margin-bottom: 14px; overflow: hidden;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
     }
-    details[open] { border-color: var(--border); }
-    summary {
-      list-style: none; cursor: pointer; padding: 16px 18px;
-      font-weight: 700; font-size: 0.96rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+
+    nav a {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 0.44rem 0.92rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 20, 32, 0.75);
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
-    summary::-webkit-details-marker { display: none; }
-    summary .tag {
-      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.12); color: var(--gold); white-space: nowrap;
+
+    nav a:hover {
+      color: var(--accent-bright);
+      border-color: var(--accent-bright);
+      background: rgba(230, 198, 135, 0.14);
     }
+
+    /* Finder Quick-Route Cards */
+    .finder-grid {
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .finder-card {
+      padding: 1.5rem 1.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-bright);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .finder-label {
+      font-family: monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .finder-card h2 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .finder-card p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 1.15rem;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.55rem 1rem;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      border: 1px solid var(--accent-bright);
+      background: rgba(252, 211, 77, 0.12);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-gold:hover { background: rgba(252, 211, 77, 0.22); }
+
+    .section-header {
+      margin: 3.25rem 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-num {
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 500;
+    }
+
+    /* Artifact Accordion Plates */
+    details.artifact-plate {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 1.35rem;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    details.artifact-plate[open] { border-color: rgba(252, 211, 77, 0.45); }
+
+    details.artifact-plate summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem 1rem;
+    }
+
+    details.artifact-plate summary::-webkit-details-marker { display: none; }
+
+    .artifact-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .artifact-id {
+      font-family: monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
+      margin-right: 0.4rem;
+    }
+
+    .status-pill {
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(230, 198, 135, 0.08);
+      white-space: nowrap;
+    }
+
     .card-body {
-      padding: 0 18px 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.25rem 1.5rem 1.65rem;
+      border-top: 1px solid var(--border-subtle);
     }
-    table {
-      width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.86rem;
+
+    .meta-list { list-style: none; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .meta-list li { margin-bottom: 0.45rem; }
+    .meta-list strong { color: var(--text-main); font-weight: 500; }
+    .meta-list a, footer a {
+      color: var(--accent-bright);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(252, 211, 77, 0.45);
     }
-    td {
-      padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      vertical-align: top;
-    }
-    td:first-child { width: 135px; font-weight: 700; color: var(--gold); }
-    td a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
     code {
-      background: rgba(251, 191, 36, 0.12); color: var(--gold);
-      padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;
+      font-family: monospace;
+      background: rgba(230, 198, 135, 0.12);
+      color: var(--accent-bright);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
     }
-    blockquote {
-      margin: 14px 0; padding: 12px 16px;
-      border-left: 3px solid var(--gold);
-      background: rgba(251, 191, 36, 0.06);
-      font-family: Georgia, serif; font-style: italic; font-size: 0.92rem;
+
+    .verse-box {
+      margin: 1.25rem 0;
+      padding: 1.2rem 1.4rem;
+      border-left: 3px solid var(--accent-bright);
+      background: rgba(8, 10, 16, 0.65);
+      border-radius: 0 10px 10px 0;
     }
+
+    .verse-label {
+      display: block;
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .verse-lines {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
     .img-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
     }
-    .img-grid img {
-      width: 100%; max-width: 440px; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15); display: block;
+
+    .img-frame {
+      padding: 0.55rem;
+      background: #08090c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      transition: border-color 0.2s ease;
     }
+
+    .img-frame:hover { border-color: var(--accent-bright); }
+    .img-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
     footer {
-      margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1);
-      text-align: center; font-size: 0.78rem; color: var(--muted);
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 1.4rem 0.9rem 3.5rem; }
+      header { padding: 1.35rem 0 1.65rem; }
+      nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 340px; margin: 0 auto; }
+      nav a { text-align: center; padding: 0.52rem 0.65rem; font-size: 0.7rem; }
+      nav a:last-child:nth-child(odd) { grid-column: span 2; max-width: 180px; justify-self: center; width: 100%; }
+      .finder-card, details.artifact-plate summary, .card-body { padding-left: 1.1rem; padding-right: 1.1rem; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="eyebrow">Physical Artifact &amp; Sidewalk Drop Registry</div>
-    <h1>📡 THE MOORE SIGNAL ARCHIVE™</h1>
-    <p class="subtitle">Found a hidden book, art print, space coin, or traveling key? Match your artifact below.</p>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Physical Artifact &amp; Sidewalk Drop Registry</div>
+      <h1>THE MOORE SIGNAL ARCHIVE™</h1>
+      <p class="subtitle">Found a hidden book, art print, space coin, or traveling key? Match your artifact below.</p>
+      <nav aria-label="Primary">
+        <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
+        <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
+        <a href="https://cyber-chic.github.io/cosmos/coins">Coin Ledger</a>
+        <a href="https://cyber-chic.github.io/cosmos/exhibit">Exhibition</a>
+        <a href="https://bio.site/mooresignal">Studio Hub</a>
+      </nav>
+    </header>
 
-    <nav class="nav-bar">
-      <a href="https://bio.site/mooresignal" class="nav-pill">🌐 Studio Hub</a>
-      <a href="https://cyber-chic.github.io/cosmos/coins" class="nav-pill">🪙 Space Coin Ledger</a>
-      <a href="https://cyber-chic.github.io/cosmos/exhibit" class="nav-pill">🛰 Space Exhibition</a>
-      <a href="https://freelittleartgalleries.art/2026/05/the-heart-of-the-project/" target="_blank" rel="noopener" class="nav-pill">📰 Origin Story ↗</a>
-    </nav>
-
-    <!-- One-Glance Navigation for Finders -->
-    <div class="finder-box">
-      <div class="finder-item">
-        <h2>📘 Found a Book, Print, or Traveling Key?</h2>
-        <p>Match your Registry ID (#TBB8P4T or #ID-XXXXXX) in the Earthbound Drops below to view provenance and unlock links.</p>
-        <a href="#earthbound-drops" class="btn-link">Browse Earthbound Drops ↓</a>
+    <!-- One-Glance Finder Routing -->
+    <div class="finder-grid">
+      <div class="finder-card">
+        <div>
+          <span class="finder-label">Registry Match</span>
+          <h2>Books, Prints &amp; Traveling Key</h2>
+          <p>Match your Registry ID (#TBB8P4T or #ID-XXXXXX) in the Earthbound Drops below to inspect provenance and unlock links.</p>
+        </div>
+        <a href="#earthbound-drops" class="btn-gold">Browse Earthbound Drops ↓</a>
       </div>
-      <div class="finder-item">
-        <h2>🪙 Found a Hand-Inked Space Coin?</h2>
-        <p>Match your COIN-001+ ID in our Space Coin Ledger to read the complete haiku and inspect its spacebound print.</p>
-        <a href="https://cyber-chic.github.io/cosmos/coins" class="btn-link">Open Space Coin Ledger →</a>
+      <div class="finder-card">
+        <div>
+          <span class="finder-label">Numismatic Editions</span>
+          <h2>Hand-Inked Space Coins</h2>
+          <p>Match your COIN-001+ ID in our Space Coin Ledger to read the complete verse and inspect its spacebound print.</p>
+        </div>
+        <a href="https://cyber-chic.github.io/cosmos/coins" class="btn-gold">Open Space Coin Ledger →</a>
       </div>
     </div>
 
-    <div id="earthbound-drops" class="section-label">🌍 Earthbound Physical Drops (Books, Prints &amp; Traveling Key)</div>
+    <div id="earthbound-drops" class="section-header">
+      <span class="section-num">Part I // Sidewalk &amp; Gallery Drops</span>
+      <h2>Earthbound Physical Registry</h2>
+    </div>
 
     <!-- ITEM 1: TRAVELING KEY -->
-    <details open>
+    <details class="artifact-plate" open>
       <summary>
-        <span>🔑 REGISTRY ➔ #TBB8P4T │ Traveling Encryption Key</span>
-        <span class="tag">WA / GLOBAL HUNT</span>
+        <div>
+          <span class="artifact-id">#TBB8P4T</span>
+          <span class="artifact-title">Traveling Encryption Key</span>
+        </div>
+        <span class="status-pill">WA / Global Hunt</span>
       </summary>
       <div class="card-body">
-        <table>
-          <tr><td>Artifact</td><td>TRAVELING KEY • Mixed-media print on metallic base</td></tr>
-          <tr><td>Medium</td><td>Original: Ink, watercolor &amp; colored pencil on canvas</td></tr>
-          <tr><td>Provenance</td><td><code>CT</code> ➔ <code>WA</code> ➔ <code>AR</code> ➔ <code>OK</code> ➔ <code>OH</code></td></tr>
-          <tr><td>Context</td><td>Dispatched 2/27/26 • Anchored via <a href="https://tr.ee/JFZwU8QF8G" target="_blank" rel="noopener">Geocaching HQ ↗</a></td></tr>
-          <tr><td>Virtual Unlock</td><td>Engraved <em>code en verso</em> unlocks hidden gallery ➔ <a href="https://linktr.ee/keypad" target="_blank" rel="noopener">🔮 OPEN KEYPAD ↗</a></td></tr>
-        </table>
+        <ul class="meta-list">
+          <li><strong>Artifact:</strong> Traveling Key &bull; Mixed-media print on metallic base</li>
+          <li><strong>Medium:</strong> Original ink, watercolor &amp; colored pencil on canvas</li>
+          <li><strong>Provenance:</strong> <code>CT</code> &rarr; <code>WA</code> &rarr; <code>AR</code> &rarr; <code>OK</code> &rarr; <code>OH</code></li>
+          <li><strong>Context:</strong> Dispatched 2/27/26 &bull; Anchored via <a href="https://tr.ee/JFZwU8QF8G" rel="noopener">Geocaching HQ ↗</a></li>
+          <li><strong>Virtual Unlock:</strong> Engraved <em>code en verso</em> unlocks hidden gallery &rarr; <a href="https://linktr.ee/keypad" rel="noopener">Open Keypad ↗</a></li>
+        </ul>
         <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5" target="_blank" rel="noopener">
+          <a href="https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5" rel="noopener" class="img-frame">
             <img src="https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5" alt="TMA-001 Traveling Key Documentation">
           </a>
         </div>
       </div>
     </details>
 
-    <!-- ITEM 2: POETRY PRINT -->
-    <details>
+    <!-- ITEM 2: METALLIC POETRY PRINT -->
+    <details class="artifact-plate">
       <summary>
-        <span>🖼️ REGISTRY ➔ #ID-927411 │ Metallic Poetry Print</span>
-        <span class="tag">CT FLAG DROP</span>
+        <div>
+          <span class="artifact-id">#ID-927411</span>
+          <span class="artifact-title">Metallic Poetry Print</span>
+        </div>
+        <span class="status-pill">CT FLAG Drop</span>
       </summary>
       <div class="card-body">
-        <table>
-          <tr><td>Artifact</td><td>Exhibition Canvas • Mixed-media print on metallic substrate</td></tr>
-          <tr><td>Medium</td><td>Original ink, watercolor &amp; colored pencil framework</td></tr>
-          <tr><td>Provenance</td><td><code>HIDDEN</code> ➔ Free Little Art Gallery <code>[ CT ]</code></td></tr>
-          <tr><td>Context</td><td>Dispatched 2/27/26 • <a href="https://freelittleartgalleries.art/map/#map" target="_blank" rel="noopener">Explore FLAG Map ↗</a></td></tr>
-        </table>
-        <blockquote>
-          <strong>Inscription (Verso Engraving) — “Nature’s Beautiful Whisper”</strong><br>
-          This lone tree whispers.<br>
-          Contemplating thoughts of peace.<br>
-          Breathing in the wind.
-        </blockquote>
+        <ul class="meta-list">
+          <li><strong>Artifact:</strong> Exhibition Canvas &bull; Mixed-media print on metallic substrate</li>
+          <li><strong>Medium:</strong> Original ink, watercolor &amp; colored pencil framework</li>
+          <li><strong>Provenance:</strong> <code>HIDDEN</code> &rarr; Free Little Art Gallery <code>[ CT ]</code></li>
+          <li><strong>Context:</strong> Dispatched 2/27/26 &bull; <a href="https://freelittleartgalleries.art/map/#map" rel="noopener">Explore FLAG Map ↗</a></li>
+        </ul>
+        <div class="verse-box">
+          <span class="verse-label">Inscription (Verso Engraving) — “Nature’s Beautiful Whisper”</span>
+          <div class="verse-lines">
+            This lone tree whispers.<br />
+            Contemplating thoughts of peace.<br />
+            Breathing in the wind.
+          </div>
+        </div>
         <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" target="_blank" rel="noopener">
-            <img src="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" alt="ID-927411 Metallic Poetry Print">
+          <a href="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" rel="noopener" class="img-frame">
+            <img src="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" alt="ID-927411 Metallic Poetry Print" />
           </a>
         </div>
       </div>
     </details>
-
-    <!-- ITEM 3: BUFFALO BOOK -->
-    <details>
+        <!-- ITEM 3: BUFFALO BOOK -->
+    <details class="artifact-plate">
       <summary>
-        <span>📘 REGISTRY ➔ #ID-819420 │ Autographed Poetry Edition</span>
-        <span class="tag">NY FLAG DROP</span>
-      </summary>
-      <div class="card-body">
-        <table>
-          <tr><td>Artifact</td><td>Limited-Release Autographed Poetry Edition</td></tr>
-          <tr><td>Medium</td><td>Literature featuring original mixed-media studio illustration</td></tr>
-          <tr><td>Provenance</td><td>Buffalo Free Little Art Gallery <code>[ NY ]</code></td></tr>
-          <tr><td>Context</td><td>Featured Release • <a href="https://www.instagram.com/p/DYdeVJhxhDX/" target="_blank" rel="noopener">View Instagram Feature ↗</a></td></tr>
-        </table>
-                <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" target="_blank" rel="noopener">
-            <img src="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" alt="Buffalo Installation Print">
-          </a>
-          <a href="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" target="_blank" rel="noopener">
-            <img src="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" alt="Curation Entry Detail">
-          </a>
+        <div>
+          <span class="artifact-id">#ID-819420</span>
+          <span class="artifact-title">Autographed Poetry Edition</span>
         </div>
-      </div>
-    </details>
-
-    <!-- ITEM 4: ELY CENTER BOOK -->
-    <details>
-      <summary>
-        <span>📕 REGISTRY ➔ #ID-143527 │ Autographed Poetry Edition</span>
-        <span class="tag">CT TECH WEEK</span>
+        <span class="status-pill">NY FLAG Drop</span>
       </summary>
       <div class="card-body">
-        <table>
-          <tr><td>Artifact</td><td>Limited-Release Autographed Poetry Edition</td></tr>
-          <tr><td>Medium</td><td>Literature featuring original mixed-media studio illustration</td></tr>
-          <tr><td>Provenance</td><td>Ely Center for Contemporary Art <code>[ New Haven, CT ]</code></td></tr>
-          <tr><td>Context</td><td>Deployed @ <a href="https://www.linkedin.com/posts/promanow_cttechweek-women-innovation-ugcPost-7468021297931825152-XZgR" target="_blank" rel="noopener">#CTTechWeek ↗</a> • <a href="https://luma.com/q0lm15pz" target="_blank" rel="noopener">Event Archive ↗</a></td></tr>
-          <tr><td>Curation</td><td>Official installation imagery captured by Gallery Director Aimée Burg</td></tr>
-        </table>
+        <ul class="meta-list">
+          <li><strong>Artifact:</strong> Limited-Release Autographed Poetry Edition</li>
+          <li><strong>Medium:</strong> Literature featuring original mixed-media studio illustration</li>
+          <li><strong>Provenance:</strong> Buffalo Free Little Art Gallery <code>[ NY ]</code></li>
+          <li><strong>Context:</strong> Featured Release &bull; <a href="https://www.instagram.com/p/DYdeVJhxhDX/" rel="noopener">View Instagram Feature ↗</a></li>
+        </ul>
         <div class="img-grid">
-          <a href="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" target="_blank" rel="noopener">
-            <img src="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" alt="CT Tech Week Node Installation">
+          <a href="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" rel="noopener" class="img-frame">
+            <img src="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" alt="Buffalo Installation Print" />
+          </a>
+          <a href="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" rel="noopener" class="img-frame">
+            <img src="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" alt="Curation Entry Detail" />
           </a>
         </div>
       </div>
     </details>
 
-    <footer>
-      <strong>© 2026 The Moore Signal Archive LLC</strong> • Glastonbury, CT 06033 •
-      <em>Kindness is Currency: Pay it forward with one quiet act of kindness.</em>
-    </footer>
-  </div>
-</body>
-</html>
-
-
+      <details class="artifact-plate">
+      <summary><div><span class="artifact-id">#ID-143527</span> <span class="artifact-title">Signed Edition</span></div><span class="status-pill">CT Tech Week</span></summary>
+      <div class="card-body">
+        <ul class="meta-list"><li><strong>Venue:</strong> Ely Center (<a href="https://luma.com/q0lm15pz" rel="noopener">Recap ↗</a>)</li></ul>
+        <div class="img-grid"><a href="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" rel="noopener" class="img-frame"><img src="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" alt="Gallery drop" /></a></div>
+      </div>
+    </details>
+    <footer><p>&copy; 2026 The Moore Signal Archive LLC &bull; Glastonbury, CT</p></footer>
+  </div></body></html>
