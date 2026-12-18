@@ -122,6 +122,8 @@
       transition: all 0.2s ease;
     }
 
+    
+
     nav a:hover,
     nav a.active {
       color: var(--accent-bright);
@@ -353,11 +355,21 @@
     @media (max-width: 560px) {
       body { padding: 1.4rem 0.9rem 3.5rem; }
       header { padding: 1.35rem 0 1.65rem; }
-      nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 340px; margin: 0 auto; }
-      nav a { text-align: center; padding: 0.52rem 0.65rem; font-size: 0.7rem; }
-      nav a:last-child:nth-child(odd) { grid-column: span 2; max-width: 180px; justify-self: center; width: 100%; }
-      .finder-card, details.artifact-plate summary, .card-body { padding-left: 1.1rem; padding-right: 1.1rem; }
-    }
+      /* Consistent 2-top / 3-bottom pill pyramid across all mobile pages */
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+        max-width: 330px;
+        margin: 0 auto;
+      }
+
+      nav a {
+        padding: 0.42rem 0.78rem;
+        font-size: 0.68rem;
+      }
+
 
         /* Prevent single-word orphan in the top eyebrow label */
     .eyebrow {
