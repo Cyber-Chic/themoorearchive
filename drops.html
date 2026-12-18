@@ -36,6 +36,12 @@
       text-wrap: pretty;
     }
 
+        html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -396,6 +402,11 @@
         text-wrap: balance;
       }
 
+      code {
+        white-space: normal;
+      }
+
+      
 
       h1, h2, .artifact-title, .subtitle { text-wrap: balance; }
       p, li { text-wrap: pretty; }
@@ -405,9 +416,10 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 0.5rem;
-        max-width: 360px;
+        max-width: 320px;
         margin: 0 auto;
       }
+
 
       /* Compact, breathable Finder cards on mobile so the Registry appears right away */
       .finder-grid { margin: 1.5rem 0; gap: 0.85rem; }
