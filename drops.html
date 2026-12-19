@@ -1,615 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Moore Signal Archive™ — Earthbound Drops &amp; Artifact Registry</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-        html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    
-    :root {
-      --bg: #06080d;
-      --surface: #0e121c;
-      --border: rgba(230, 198, 135, 0.24);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #e6c687;
-      --accent-bright: #fcd34d;
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-        /* Match coins.html exact balanced header & eyebrow wrapping on desktop + mobile */
-    .eyebrow,
-    h1,
-    h2,
-    h3,
-    .subtitle {
-      text-wrap: balance;
-    }
-
-    p,
-    li,
-    figcaption {
-      text-wrap: pretty;
-    }
-
-        html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--sans);
-      font-weight: 300;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      padding: 2.25rem 1.25rem 5rem;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-
-
-    header {
-      text-align: center;
-      padding: 2rem 0 2.15rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      font-family: monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      line-height: 1.15;
-      margin-bottom: 0.45rem;
-    }
-
-    .subtitle {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.28rem;
-      color: var(--text-muted);
-      margin-bottom: 1.6rem;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-    }
-
-    nav a {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(15, 20, 32, 0.75);
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-
-    nav a:hover,
-    nav a.active {
-      color: var(--accent-bright);
-      border-color: var(--accent-bright);
-      background: rgba(230, 198, 135, 0.16);
-      box-shadow: 0 0 14px rgba(252, 211, 77, 0.16);
-    }
-
-
-
-    /* Finder Quick-Route Cards */
-    .finder-grid {
-      margin: 2.5rem 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .finder-card {
-      padding: 1.5rem 1.6rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-bright);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .finder-label {
-      font-family: monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      margin-bottom: 0.45rem;
-      display: block;
-    }
-
-    .finder-card h2 {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .finder-card p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-bottom: 1.15rem;
-    }
-
-    .btn-gold {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 0.55rem 1rem;
-      font-family: monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      border: 1px solid var(--accent-bright);
-      background: rgba(252, 211, 77, 0.12);
-      text-decoration: none;
-      border-radius: 8px;
-      transition: background 0.2s ease;
-    }
-
-    .btn-gold:hover { background: rgba(252, 211, 77, 0.22); }
-
-    .section-header {
-      margin: 3.25rem 0 1.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.65rem;
-    }
-
-    .section-num {
-      font-family: monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .section-header h2 {
-      font-family: var(--serif);
-      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
-      font-weight: 500;
-    }
-
-    /* Artifact Accordion Plates */
-    details.artifact-plate {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 1.35rem;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    details.artifact-plate[open] { border-color: rgba(252, 211, 77, 0.45); }
-
-    details.artifact-plate summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem 1rem;
-    }
-
-    details.artifact-plate summary::-webkit-details-marker { display: none; }
-
-    .artifact-title {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .artifact-id {
-      font-family: monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent-bright);
-      margin-right: 0.4rem;
-    }
-
-    .status-pill {
-      font-family: monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(230, 198, 135, 0.08);
-      white-space: nowrap;
-    }
-
-    .card-body {
-      padding: 1.25rem 1.5rem 1.65rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .meta-list { list-style: none; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem; }
-    .meta-list li { margin-bottom: 0.45rem; }
-    .meta-list strong { color: var(--text-main); font-weight: 500; }
-    .meta-list a, footer a {
-      color: var(--accent-bright);
-      font-weight: 500;
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(252, 211, 77, 0.45);
-    }
-
-    code {
-      font-family: monospace;
-      background: rgba(230, 198, 135, 0.12);
-      color: var(--accent-bright);
-      padding: 0.12rem 0.45rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-    }
-
-    .verse-box {
-      margin: 1.25rem 0;
-      padding: 1.2rem 1.4rem;
-      border-left: 3px solid var(--accent-bright);
-      background: rgba(8, 10, 16, 0.65);
-      border-radius: 0 10px 10px 0;
-    }
-
-    .verse-label {
-      display: block;
-      font-family: monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-    }
-
-    .verse-lines {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.22rem;
-      line-height: 1.6;
-      color: var(--text-main);
-    }
-
-    .img-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-top: 1.15rem;
-    }
-
-    .img-frame {
-      padding: 0.55rem;
-      background: #08090c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: block;
-      transition: border-color 0.2s ease;
-    }
-
-    .img-frame:hover { border-color: var(--accent-bright); }
-    .img-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
-
-    footer {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-family: monospace;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-    }
-
-    @media (max-width: 560px) {
-      body { padding: 1.4rem 0.9rem 3.5rem; }
-      header { padding: 1.35rem 0 1.65rem; }
-      /* Consistent 2-top / 3-bottom pill pyramid across all mobile pages */
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.45rem;
-        max-width: 330px;
-        margin: 0 auto;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      The Moore Signal Archive™ — Earthbound Drops &amp; Artifact Registry
+    </title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <style>
+      html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
 
-      nav a {
-        padding: 0.42rem 0.78rem;
-        font-size: 0.68rem;
+      :root {
+        --bg: #06080d;
+        --surface: #0e121c;
+        --border: rgba(230, 198, 135, 0.24);
+        --border-subtle: rgba(148, 163, 184, 0.16);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --accent: #e6c687;
+        --accent-bright: #fcd34d;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       }
 
-        /* Prevent single-word orphan in the top eyebrow label */
-    .eyebrow {
-      text-wrap: balance;
-      line-height: 1.5;
-    }
-
-    /* Keep bracketed state tags like [ CT ] and [ New Haven, CT ] locked on one line */
-    code {
-      white-space: nowrap;
-    }
-
-
-        /* Mobile-Only Polish (Desktop stays 100% untouched) */
-    @media (max-width: 560px) {
-      body { padding: 1.4rem 0.9rem 3.5rem; }
-      header { padding: 1.35rem 0 1.65rem; }
-
-            .subtitle {
-        font-size: 1.12rem;
-        line-height: 1.5;
-        max-width: 320px;
-        margin-left: auto;
-        margin-right: auto;
+      /* Balanced header & eyebrow wrapping across desktop + mobile */
+      .eyebrow,
+      h1,
+      h2,
+      h3,
+      .artifact-title,
+      .subtitle {
         text-wrap: balance;
       }
 
-      code {
-        white-space: normal;
+      p,
+      li,
+      figcaption {
+        text-wrap: pretty;
       }
 
-      
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
 
-      h1, h2, .artifact-title, .subtitle { text-wrap: balance; }
-      p, li { text-wrap: pretty; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
+      body {
+        background-color: var(--bg);
+        color: var(--text-main);
+        font-family: var(--sans);
+        font-weight: 300;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        padding: 2.25rem 1.25rem 5rem;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      #starfield {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      header {
+        text-align: center;
+        padding: 2rem 0 2.15rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        font-family: monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.6rem;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.1rem, 5vw, 3.2rem);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        line-height: 1.15;
+        margin-bottom: 0.45rem;
+      }
+
+      .subtitle {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.28rem;
+        color: var(--text-muted);
+        margin-bottom: 1.6rem;
+      }
+
+      /* Exact match to working exhibit.html pill navigation */
       nav {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0.5rem;
-        max-width: 320px;
-        margin: 0 auto;
+        gap: 0.55rem;
       }
 
+      nav a {
+        font-family: var(--sans);
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--text-main);
+        text-decoration: none;
+        padding: 0.44rem 0.92rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(15, 20, 32, 0.75);
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
 
-      /* Compact, breathable Finder cards on mobile so the Registry appears right away */
-      .finder-grid { margin: 1.5rem 0; gap: 0.85rem; }
-      .finder-card { padding: 1.1rem 1.15rem; }
-      .finder-card h2 { font-size: 1.25rem; margin-bottom: 0.3rem; }
-      .finder-card p { font-size: 0.85rem; line-height: 1.55; margin-bottom: 0.85rem; }
+      nav a:hover,
+      nav a.active {
+        color: var(--accent-bright);
+        border-color: var(--accent-bright);
+        background: rgba(230, 198, 135, 0.16);
+        box-shadow: 0 0 14px rgba(252, 211, 77, 0.16);
+      }
 
-      .section-header { margin: 2.25rem 0 1.15rem; }
+      /* Finder Quick-Route Cards */
+      .finder-grid {
+        margin: 2.5rem 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
 
-      /* Clean accordion headers & breathable metadata rows on phones */
-      details.artifact-plate summary { padding: 1rem 1.1rem; gap: 0.45rem; }
-      .artifact-title { font-size: 1.28rem; }
-      .card-body { padding: 1rem 1.1rem 1.35rem; }
+      .finder-card {
+        padding: 1.5rem 1.6rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent-bright);
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
 
-      .meta-list li {
-        font-size: 0.86rem;
-        line-height: 1.75;
-        padding-bottom: 0.45rem;
+      .finder-label {
+        font-family: monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent-bright);
         margin-bottom: 0.45rem;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        display: block;
       }
-      .meta-list li:last-child { border-bottom: none; padding-bottom: 0; }
-      .meta-list a { display: inline-block; margin-right: 0.2rem; }
 
-      .verse-box { padding: 0.95rem 1.1rem; margin: 1rem 0; }
-      .verse-lines { font-size: 1.1rem; }
-    }
+      .finder-card h2 {
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
 
-  </style>
-</head>
-<body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="container">
+      .finder-card p {
+        font-size: 0.92rem;
+        color: #cbd5e1;
+        margin-bottom: 1.15rem;
+      }
 
-    <header>
-<div class="eyebrow">Sidewalk &amp; Gallery Drop Archive</div>
-<h1>THE MOORE SIGNAL ARCHIVE™</h1>
-<p class="subtitle">Hidden Books, Prints &amp; Traveling Key</p>
-      <nav aria-label="Primary">
-        <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
-        <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
-        <a href="https://cyber-chic.github.io/cosmos/coins">Coin Ledger</a>
-        <a href="https://cyber-chic.github.io/cosmos/exhibit">Exhibition</a>
-        <a href="https://cyber-chic.github.io/themoorearchive/drops" class="active" aria-current="page">Drops</a>
-      </nav>
-    </header>
+      .btn-gold {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 0.55rem 1rem;
+        font-family: monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-bright);
+        border: 1px solid var(--accent-bright);
+        background: rgba(252, 211, 77, 0.12);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.2s ease;
+      }
 
-    <!-- One-Glance Finder Routing -->
-    <div class="finder-grid">
-      <div class="finder-card">
-        <div>
-          <span class="finder-label">Registry Match</span>
-          <h2>Books, Prints &amp; Traveling Key</h2>
-          <p>Match your Registry ID (#TBB8P4T or #ID-XXXXXX) in the Earthbound Drops below to inspect provenance and unlock links.</p>
-        </div>
-        <a href="#earthbound-drops" class="btn-gold">Browse Earthbound Drops ↓</a>
-      </div>
-      <div class="finder-card">
-        <div>
-          <span class="finder-label">Numismatic Editions</span>
-          <h2>Hand-Inked Space Coins</h2>
-          <p>Match your COIN-001+ ID in our Space Coin Ledger to read the complete verse and inspect its spacebound print.</p>
-        </div>
-        <a href="https://cyber-chic.github.io/cosmos/coins" class="btn-gold">Open Space Coin Ledger →</a>
-      </div>
-    </div>
+      .btn-gold:hover {
+        background: rgba(252, 211, 77, 0.22);
+      }
 
-    <div id="earthbound-drops" class="section-header">
-      <span class="section-num">Part I // Sidewalk &amp; Gallery Drops</span>
-      <h2>Earthbound Physical Registry</h2>
-    </div>
+      .section-header {
+        margin: 3.25rem 0 1.5rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.65rem;
+      }
 
-    <!-- ITEM 1: TRAVELING KEY -->
-    <details class="artifact-plate">
-      <summary>
-        <div>
-          <span class="artifact-id">#TBB8P4T</span>
-          <span class="artifact-title">Traveling Encryption Key</span>
-        </div>
-        <span class="status-pill">WA / Global Hunt</span>
-      </summary>
-      <div class="card-body">
-        <ul class="meta-list">
-          <li><strong>Artifact:</strong> Traveling Key &bull; Mixed-media print on metallic base</li>
-          <li><strong>Medium:</strong> Original ink, watercolor &amp; colored pencil on canvas</li>
-          <li><strong>Provenance:</strong> <code>CT</code> &rarr; <code>WA</code> &rarr; <code>AR</code> &rarr; <code>OK</code> &rarr; <code>OH</code></li>
-          <li><strong>Context:</strong> Dispatched 2/27/26 &bull; Anchored via <a href="https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ" rel="noopener">Geocaching HQ ↗</a></li>
-          <li><strong>Virtual Unlock:</strong> Engraved <em>code en verso</em> unlocks hidden gallery &rarr; <a href="https://linktr.ee/keypad" rel="noopener">Open Keypad ↗</a></li>
-        </ul>
-        <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5" rel="noopener" class="img-frame">
-            <img src="https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5" alt="TMA-001 Traveling Key Documentation">
-          </a>
-        </div>
-      </div>
-    </details>
+      .section-num {
+        font-family: monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: block;
+        margin-bottom: 0.2rem;
+      }
 
-    <!-- ITEM 2: METALLIC POETRY PRINT -->
-    <details class="artifact-plate">
-      <summary>
-        <div>
-          <span class="artifact-id">#ID-927411</span>
-          <span class="artifact-title">Metallic Poetry Print</span>
-        </div>
-        <span class="status-pill">CT FLAG Drop</span>
-      </summary>
-      <div class="card-body">
-        <ul class="meta-list">
-          <li><strong>Artifact:</strong> Exhibition Canvas &bull; Mixed-media print on metallic substrate</li>
-          <li><strong>Medium:</strong> Original ink, watercolor &amp; colored pencil framework</li>
-          <li><strong>Provenance:</strong> <code>HIDDEN</code> &rarr; Free Little Art Gallery <code>[ CT ]</code></li>
-          <li><strong>Context:</strong> Dispatched 2/27/26 &bull; <a href="https://freelittleartgalleries.art/map/#map" rel="noopener">Explore FLAG Map ↗</a></li>
-        </ul>
-        <div class="verse-box">
-          <span class="verse-label">Inscription (Verso Engraving) — “Nature’s Beautiful Whisper”</span>
-          <div class="verse-lines">
-            This lone tree whispers.<br />
-            Contemplating thoughts of peace.<br />
-            Breathing in the wind.
+      .section-header h2 {
+        font-family: var(--serif);
+        font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+        font-weight: 500;
+      }
+
+      /* Artifact Accordion Plates */
+      details.artifact-plate {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin-bottom: 1.35rem;
+        overflow: hidden;
+        transition: border-color 0.2s ease;
+      }
+
+      details.artifact-plate[open] {
+        border-color: rgba(252, 211, 77, 0.45);
+      }
+
+      details.artifact-plate summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem 1rem;
+      }
+
+      details.artifact-plate summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .summary-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2rem 0.5rem;
+      }
+
+      .summary-right {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .toggle-icon {
+        font-family: monospace;
+        font-size: 0.95rem;
+        color: var(--accent-bright);
+        line-height: 1;
+        transition: transform 0.2s ease;
+      }
+
+      details.artifact-plate[open] .toggle-icon {
+        transform: rotate(45deg);
+      }
+
+      .artifact-title {
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        font-weight: 500;
+        color: var(--text-main);
+      }
+
+      .artifact-id {
+        font-family: monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--accent-bright);
+      }
+
+      .status-pill {
+        font-family: monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(230, 198, 135, 0.08);
+        white-space: nowrap;
+      }
+
+      .card-body {
+        padding: 1.25rem 1.5rem 1.65rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .meta-list {
+        list-style: none;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin-bottom: 1.25rem;
+      }
+      .meta-list li {
+        margin-bottom: 0.45rem;
+      }
+      .meta-list strong {
+        color: var(--text-main);
+        font-weight: 500;
+      }
+      .meta-list a,
+      footer a {
+        color: var(--accent-bright);
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(252, 211, 77, 0.45);
+      }
+
+      /* Keep bracketed location & route tags locked on one line */
+      code,
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      code {
+        font-family: monospace;
+        background: rgba(230, 198, 135, 0.12);
+        color: var(--accent-bright);
+        padding: 0.12rem 0.45rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        display: inline-block;
+      }
+
+      .verse-box {
+        margin: 1.25rem 0;
+        padding: 1.2rem 1.4rem;
+        border-left: 3px solid var(--accent-bright);
+        background: rgba(8, 10, 16, 0.65);
+        border-radius: 0 10px 10px 0;
+      }
+
+      .verse-label {
+        display: block;
+        font-family: monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.45rem;
+      }
+
+      .verse-lines {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.22rem;
+        line-height: 1.6;
+        color: var(--text-main);
+      }
+
+      .img-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1rem;
+        margin-top: 1.15rem;
+      }
+
+      .img-frame {
+        padding: 0.55rem;
+        background: #08090c;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        display: block;
+        transition: border-color 0.2s ease;
+      }
+
+      .img-frame:hover {
+        border-color: var(--accent-bright);
+      }
+      .img-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+      }
+
+      /* Earlier Drops Archive Drawer (matches exhibit.html) */
+      details.archive-drawer {
+        margin-top: 1.5rem;
+        border: 1px solid var(--border);
+        background: rgba(10, 13, 22, 0.75);
+        border-radius: 12px;
+      }
+
+      details.archive-drawer > summary {
+        cursor: pointer;
+        padding: 0.95rem 1.2rem;
+        font-family: monospace;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-bright);
+      }
+
+      .drawer-content {
+        padding: 1.2rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .drawer-content details.artifact-plate:last-child {
+        margin-bottom: 0;
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-family: monospace;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.85;
+        text-wrap: balance;
+      }
+
+      footer p {
+        text-wrap: balance;
+        max-width: 540px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Mobile-Only Polish (Desktop stays 100% untouched) */
+      @media (max-width: 560px) {
+        body {
+          padding: 1.4rem 0.9rem 3.5rem;
+        }
+        header {
+          padding: 1.35rem 0 1.65rem;
+        }
+        .eyebrow {
+          line-height: 1.5;
+        }
+
+        .subtitle {
+          font-size: 1.12rem;
+          line-height: 1.5;
+          max-width: 320px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        /* Exact match to working exhibit.html mobile nav (2-top / 3-bottom pyramid) */
+        nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.5rem;
+          max-width: 360px;
+          margin: 0 auto;
+        }
+
+        .finder-grid {
+          margin: 1.5rem 0;
+          gap: 0.85rem;
+        }
+        .finder-card {
+          padding: 1.1rem 1.15rem;
+        }
+        .finder-card h2 {
+          font-size: 1.25rem;
+          margin-bottom: 0.3rem;
+        }
+        .finder-card p {
+          font-size: 0.85rem;
+          line-height: 1.55;
+          margin-bottom: 0.85rem;
+        }
+
+        .section-header {
+          margin: 2.25rem 0 1.15rem;
+        }
+
+        details.artifact-plate summary {
+          padding: 1rem 1.1rem;
+          gap: 0.55rem;
+        }
+        .summary-right {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .artifact-title {
+          font-size: 1.28rem;
+        }
+        .card-body {
+          padding: 1rem 1.1rem 1.35rem;
+        }
+
+        .meta-list li {
+          font-size: 0.86rem;
+          line-height: 1.75;
+          padding-bottom: 0.45rem;
+          margin-bottom: 0.45rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .meta-list li:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+        .meta-list a {
+          display: inline-block;
+          margin-right: 0.2rem;
+        }
+
+        .verse-box {
+          padding: 0.95rem 1.1rem;
+          margin: 1rem 0;
+        }
+        .verse-lines {
+          font-size: 1.1rem;
+        }
+        .drawer-content {
+          padding: 0.9rem;
+        }
+
+        footer {
+          margin-top: 3rem;
+          padding-top: 1.5rem;
+          font-size: 0.72rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="container">
+      <header>
+        <div class="eyebrow">Sidewalk &amp; Gallery Drop Archive</div>
+        <h1>THE MOORE SIGNAL ARCHIVE™</h1>
+        <p class="subtitle">Hidden Books, Prints &amp; Traveling Key</p>
+        <nav aria-label="Primary">
+          <a href="https://cyber-chic.github.io/cosmos/universe">3D Cosmos</a>
+          <a href="https://cyber-chic.github.io/cosmos/anthology">Anthology</a>
+          <a href="https://cyber-chic.github.io/cosmos/coins">Coin Ledger</a>
+          <a href="https://cyber-chic.github.io/cosmos/exhibit">Exhibition</a>
+          <a href="https://cyber-chic.github.io/themoorearchive/drops" class="active" aria-current="page"
+            >Drops</a
+          >
+        </nav>
+      </header>
+
+      <div class="finder-grid">
+        <div class="finder-card">
+          <div>
+            <span class="finder-label">Registry Match</span>
+            <h2>Books, Prints &amp; Traveling Key</h2>
+            <p>
+              Match your Registry ID (#TBB8P4T or #ID-XXXXXX) in the Earthbound
+              Drops below to inspect provenance and unlock links.
+            </p>
           </div>
+          <a href="#earthbound-drops" class="btn-gold"
+            >Browse Earthbound Drops ↓</a
+          >
         </div>
-        <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" rel="noopener" class="img-frame">
-            <img src="https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb" alt="ID-927411 Metallic Poetry Print" />
-          </a>
-        </div>
-      </div>
-    </details>
-        <!-- ITEM 3: BUFFALO BOOK -->
-    <details class="artifact-plate">
-      <summary>
-        <div>
-          <span class="artifact-id">#ID-819420</span>
-          <span class="artifact-title">Autographed Poetry Edition</span>
-        </div>
-        <span class="status-pill">NY FLAG Drop</span>
-      </summary>
-      <div class="card-body">
-        <ul class="meta-list">
-          <li><strong>Artifact:</strong> Limited-Release Autographed Poetry Edition</li>
-          <li><strong>Medium:</strong> Literature featuring original mixed-media studio illustration</li>
-          <li><strong>Provenance:</strong> Buffalo Free Little Art Gallery <code>[ NY ]</code></li>
-          <li><strong>Context:</strong> Featured Release &bull; <a href="https://www.instagram.com/p/DYdeVJhxhDX/" rel="noopener">View Instagram Feature ↗</a></li>
-        </ul>
-        <div class="img-grid">
-          <a href="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" rel="noopener" class="img-frame">
-            <img src="https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84" alt="Buffalo Installation Print" />
-          </a>
-          <a href="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" rel="noopener" class="img-frame">
-            <img src="https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6" alt="Curation Entry Detail" />
-          </a>
+        <div class="finder-card">
+          <div>
+            <span class="finder-label">Numismatic Editions</span>
+            <h2>Hand-Inked Space Coins</h2>
+            <p>
+              Match your COIN-001+ ID in our Space Coin Ledger to read the
+              complete verse and inspect its spacebound print.
+            </p>
+          </div>
+          <a href="https://github.io" class="btn-gold"
+            >Open Space Coin Ledger →</a
+          >
         </div>
       </div>
-    </details>
 
-    <!-- ITEM 4: ELY CENTER EDITION -->
-    <details class="artifact-plate">
-      <summary>
-        <div>
-          <span class="artifact-id">#ID-143527</span>
-          <span class="artifact-title">Signed Poetry Edition</span>
-        </div>
-        <span class="status-pill">CT Tech Week</span>
-      </summary>
-      <div class="card-body">
-        <ul class="meta-list">
-          <li><strong>Artifact:</strong> Limited-Release Autographed Poetry Edition</li>
-          <li><strong>Medium:</strong> Literature featuring original mixed-media studio illustration</li>
-          <li><strong>Provenance:</strong> Ely Center for Contemporary Art <code>[ New Haven, CT ]</code></li>
-          <li><strong>Context:</strong> Deployed at #CTTechWeek &bull; <a href="https://luma.com/q0lm15pz" rel="noopener">Official Event Archive ↗</a> &middot; <a href="https://www.linkedin.com/posts/promanow_cttechweek-women-innovation-ugcPost-7468021297931825152-XZgR" rel="noopener">Event Impact ↗</a></li>
-          <li><strong>Curation:</strong> Official installation imagery captured by Gallery Director Aimée Burg</li>
-        </ul>
-        <div class="img-grid">
-          <a href="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" rel="noopener" class="img-frame">
-            <img src="https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg" alt="CT Tech Week Node Installation" />
-          </a>
-        </div>
+      <div id="earthbound-drops" class="section-header">
+        <span class="section-num">Part I // Sidewalk &amp; Gallery Drops</span>
+        <h2>Earthbound Physical Registry</h2>
       </div>
-    </details>
 
-    <footer><p>&copy; 2026 The Moore Signal Archive LLC &bull; Glastonbury, CT</p></footer>
-  </div>
+      <!-- Top 3 newest drops render here automatically -->
+      <div id="activeDropsList"></div>
+
+      <!-- Older drops (4+) tuck into this drawer automatically -->
+      <details
+        id="archivedDropsDrawer"
+        class="archive-drawer"
+        style="display: none"
+      >
+        <summary id="archivedDropsSummary">Earlier Earthbound Drops</summary>
+        <div class="drawer-content" id="archivedDropsList"></div>
+      </details>
+
+    <script>
+      // #TBB8P4T stays pinned #1; add new drops right below it so top 3 show & 4+ archive
+      const EARTHBOUND_DROPS = [
+        {
+          id: "#TBB8P4T",
+          title: "Traveling Encryption Key",
+          pill: "★ Pinned • WA / Global Hunt",
+          meta: [
+            { label: "Artifact", value: "Traveling Key &bull; Mixed-media print on metallic base" },
+            { label: "Provenance", value: "<code>CT</code> &rarr; <code>WA</code> &rarr; <code>AR</code> &rarr; <code>OK</code> &rarr; <code>OH</code>" },
+            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ" target="_blank" rel="noopener noreferrer">Geocaching HQ ↗</a> &middot; <a href="https://linktr.ee/keypad" target="_blank" rel="noopener noreferrer">Open Keypad ↗</a>' }
+          ],
+          images: [{ src: "https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5", href: "https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ", alt: "TMA-001 Traveling Key Documentation" }]
+        },
+        {
+          id: "#ID-143527",
+          title: "Signed Poetry Edition",
+          pill: "CT Tech Week",
+          meta: [
+            { label: "Artifact", value: "Limited-Release Autographed Poetry Edition" },
+            { label: "Provenance", value: "Ely Center for Contemporary Art <code>[ New Haven, CT ]</code>" },
+            { label: "Context", value: 'Deployed at #CTTechWeek &bull; <a href="https://luma.com/q0lm15pz" target="_blank" rel="noopener noreferrer">Event Archive ↗</a>' }
+          ],
+          images: [{ src: "https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg", href: "https://luma.com/q0lm15pz", alt: "CT Tech Week Node Installation" }]
+        },
+        {
+          id: "#ID-819420",
+          title: "Autographed Poetry Edition",
+          pill: "NY FLAG Drop",
+          meta: [
+            { label: "Artifact", value: "Limited-Release Autographed Poetry Edition" },
+            { label: "Provenance", value: "Buffalo Free Little Art Gallery <code>[ NY ]</code>" },
+            { label: "Context", value: 'Featured Release &bull; <a href="https://www.instagram.com/p/DYdeVJhxhDX/" target="_blank" rel="noopener noreferrer">Instagram Feature ↗</a>' }
+          ],
+          images: [
+            { src: "https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84", href: "https://www.instagram.com/p/DYdeVJhxhDX/", alt: "Buffalo Installation Print" },
+            { src: "https://github.com/user-attachments/assets/f028a613-ced2-4346-8d35-1ed883074af6", href: "https://www.instagram.com/p/DYdeVJhxhDX/", alt: "Curation Entry Detail" }
+          ]
+        },
+        {
+          id: "#ID-927411",
+          title: "Metallic Poetry Print",
+          pill: "CT FLAG Drop",
+          meta: [
+            { label: "Artifact", value: "Exhibition Canvas &bull; Mixed-media print on metallic substrate" },
+            { label: "Provenance", value: "<code>HIDDEN</code> &rarr; Free Little Art Gallery <code>[ CT ]</code>" },
+            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://freelittleartgalleries.art/map/#map" target="_blank" rel="noopener noreferrer">Explore FLAG Map ↗</a>' }
+          ],
+          verseTitle: "Inscription (Verso Engraving) — “Nature’s Beautiful Whisper”",
+          verse: ["This lone tree whispers.", "Contemplating thoughts of peace.", "Breathing in the wind."],
+          images: [{ src: "https://github.com/user-attachments/assets/ae9981b5-9667-4e03-b83c-ee3d068312bb", href:"https://freelittleartgalleries.art/map/#map", alt: "ID-927411 Metallic Poetry Print" }]
+        }
+      ];
+
+      function buildDropHTML(item) {
+        const verseBlock = item.verse ? `<div class="verse-box"><span class="verse-label">${item.verseTitle}</span><div class="verse-lines">${item.verse.join("<br />")}</div></div>` : "";
+        const imagesBlock = item.images.map(img => `<a href="${img.href || img.src}" target="_blank" rel="noopener noreferrer" class="img-frame"><img src="${img.src}" alt="${img.alt}" /></a>`).join("");
+        const metaBlock = item.meta.map(m => `<li><strong>${m.label}:</strong> ${m.value}</li>`).join("");
+        return `<details class="artifact-plate"><summary><div class="summary-left"><span class="artifact-id">${item.id}</span><span class="artifact-title">${item.title}</span></div><div class="summary-right"><span class="status-pill">${item.pill}</span><span class="toggle-icon">+</span></div></summary><div class="card-body"><ul class="meta-list">${metaBlock}</ul>${verseBlock}<div class="img-grid">${imagesBlock}</div></div></details>`;
+      }
+
+      const latestThree = EARTHBOUND_DROPS.slice(0, 3);
+      const olderDrops = EARTHBOUND_DROPS.slice(3);
+      document.getElementById("activeDropsList").innerHTML = latestThree.map(buildDropHTML).join("");
+      if (olderDrops.length > 0) {
+        document.getElementById("archivedDropsDrawer").style.display = "block";
+        document.getElementById("archivedDropsSummary").textContent = `Earlier Earthbound Drops (${olderDrops.length} Archived) ▾`;
+        document.getElementById("archivedDropsList").innerHTML = olderDrops.map(buildDropHTML).join("");
+      }
+    </script>
+
+
+
+      <footer>
+        <p>
+          <span class="nowrap">&copy; 2026 The Moore Signal Archive LLC</span>
+          &bull; <span class="nowrap">Glastonbury, CT</span> &bull;
+          <a href="https://bio.site">Studio Directory</a>
+        </p>
+      </footer>
+    </div>
+    <!-- Keep your existing initGentleStars() <script> right here before </body></html> -->
+
   <script>
     (function initGentleStars() {
       const canvas = document.getElementById("starfield");
@@ -622,7 +720,6 @@
         h = canvas.height = window.innerHeight;
         const isMobile = w <= 560;
         const count = isMobile ? 22 : 48;
-
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -640,9 +737,7 @@
           if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.gold
-            ? `rgba(252, 211, 77, ${s.alpha})`
-            : `rgba(248, 250, 252, ${s.alpha})`;
+          ctx.fillStyle = s.gold ? `rgba(252, 211, 77, ${s.alpha})` : `rgba(248, 250, 252, ${s.alpha})`;
           ctx.fill();
         }
         requestAnimationFrame(draw);
@@ -655,5 +750,5 @@
   </script>
 
 
-</body>
+  </body>
 </html>
