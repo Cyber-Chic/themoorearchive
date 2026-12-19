@@ -635,7 +635,7 @@
           meta: [
             { label: "Artifact", value: "Traveling Key &bull; Mixed-media print on metallic base" },
             { label: "Provenance", value: "<code>CT</code> &rarr; <code>WA</code> &rarr; <code>AR</code> &rarr; <code>OK</code> &rarr; <code>OH</code>" },
-            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ" target="_blank" rel="noopener noreferrer">Geocaching HQ ↗</a> &middot; <a href="https://linktr.ee/keypad" target="_blank" rel="noopener noreferrer">Open Keypad ↗</a>' }
+            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ" rel="noopener noreferrer">Geocaching HQ ↗</a> &middot; <a href="https://linktr.ee/keypad" rel="noopener noreferrer">Open Keypad ↗</a>' }
           ],
           images: [{ src: "https://github.com/user-attachments/assets/82d91a6a-3fe5-413b-bc8f-96dc9a5ac1a5", href: "https://www.geocaching.com/track/details.aspx?tracker=TBB2WKZ", alt: "TMA-001 Traveling Key Documentation" }]
         },
@@ -646,7 +646,7 @@
           meta: [
             { label: "Artifact", value: "Limited-Release Autographed Poetry Edition" },
             { label: "Provenance", value: "Ely Center for Contemporary Art <code>[ New Haven, CT ]</code>" },
-            { label: "Context", value: 'Deployed at #CTTechWeek &bull; <a href="https://luma.com/q0lm15pz" target="_blank" rel="noopener noreferrer">Event Archive ↗</a>' }
+            { label: "Context", value: 'Deployed at #CTTechWeek &bull; <a href="https://luma.com/q0lm15pz" rel="noopener noreferrer">Event Archive ↗</a>' }
           ],
           images: [{ src: "https://cyber-chic.github.io/cosmos/SPACE-GALLERY.jpeg", href: "https://luma.com/q0lm15pz", alt: "CT Tech Week Node Installation" }]
         },
@@ -657,7 +657,7 @@
           meta: [
             { label: "Artifact", value: "Limited-Release Autographed Poetry Edition" },
             { label: "Provenance", value: "Buffalo Free Little Art Gallery <code>[ NY ]</code>" },
-            { label: "Context", value: 'Featured Release &bull; <a href="https://www.instagram.com/p/DYdeVJhxhDX/" target="_blank" rel="noopener noreferrer">Instagram Feature ↗</a>' }
+            { label: "Context", value: 'Featured Release &bull; <a href="https://www.instagram.com/p/DYdeVJhxhDX/" rel="noopener noreferrer">Instagram Feature ↗</a>' }
           ],
           images: [
             { src: "https://github.com/user-attachments/assets/bcbb2821-a7a4-4f32-baee-3ed2717aea84", href: "https://www.instagram.com/p/DYdeVJhxhDX/", alt: "Buffalo Installation Print" },
@@ -671,7 +671,7 @@
           meta: [
             { label: "Artifact", value: "Exhibition Canvas &bull; Mixed-media print on metallic substrate" },
             { label: "Provenance", value: "<code>HIDDEN</code> &rarr; Free Little Art Gallery <code>[ CT ]</code>" },
-            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://freelittleartgalleries.art/map/#map" target="_blank" rel="noopener noreferrer">Explore FLAG Map ↗</a>' }
+            { label: "Context", value: 'Dispatched 2/27/26 &bull; <a href="https://freelittleartgalleries.art/map/#map" rel="noopener noreferrer">Explore FLAG Map ↗</a>' }
           ],
           verseTitle: "Inscription (Verso Engraving) — “Nature’s Beautiful Whisper”",
           verse: ["This lone tree whispers.", "Contemplating thoughts of peace.", "Breathing in the wind."],
@@ -681,7 +681,7 @@
 
       function buildDropHTML(item) {
         const verseBlock = item.verse ? `<div class="verse-box"><span class="verse-label">${item.verseTitle}</span><div class="verse-lines">${item.verse.join("<br />")}</div></div>` : "";
-        const imagesBlock = item.images.map(img => `<a href="${img.href || img.src}" target="_blank" rel="noopener noreferrer" class="img-frame"><img src="${img.src}" alt="${img.alt}" /></a>`).join("");
+        const imagesBlock = item.images.map(img => `<a href="${img.href || img.src}" rel="noopener noreferrer" class="img-frame"><img src="${img.src}" alt="${img.alt}" /></a>`).join("");
         const metaBlock = item.meta.map(m => `<li><strong>${m.label}:</strong> ${m.value}</li>`).join("");
         return `<details class="artifact-plate"><summary><div class="summary-left"><span class="artifact-id">${item.id}</span><span class="artifact-title">${item.title}</span></div><div class="summary-right"><span class="status-pill">${item.pill}</span><span class="toggle-icon">+</span></div></summary><div class="card-body"><ul class="meta-list">${metaBlock}</ul>${verseBlock}<div class="img-grid">${imagesBlock}</div></div></details>`;
       }
