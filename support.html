@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books &amp; Tips — The Moore Signal Archive™</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --card: rgba(13, 19, 34, 0.85);
+      --surface: rgba(7, 11, 20, 0.65);
+      --gold: #e6c687;
+      --gold-bright: #fcd34d;
+      --gold-dim: rgba(230, 198, 135, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(230, 198, 135, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, #0f172a 0%, var(--bg) 80%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pay-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(230, 198, 135, 0.28);
+      border-radius: 22px;
+      padding: 2rem 1.5rem 1.75rem;
+      text-align: center;
+      box-shadow: 
+        0 24px 48px -12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pay-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.7;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(230, 198, 135, 0.06);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 0.28rem 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .crest {
+      margin: 0 auto 0.9rem;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(252, 211, 77, 0.2));
+    }
+
+    /* Clean 2-word stacked title */
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    .tm {
+      font-size: 0.45em;
+      vertical-align: super;
+      font-weight: 600;
+      color: var(--gold);
+      margin-left: 1px;
+    }
+
+    .option-box {
+      background: var(--surface);
+      border: 1px solid rgba(230, 198, 135, 0.16);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-bottom: 0.9rem;
+      text-align: left;
+      transition: border-color 0.25s ease;
+    }
+
+    .option-box:hover {
+      border-color: rgba(230, 198, 135, 0.4);
+    }
+
+    .option-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .option-desc {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      line-height: 1.52;
+      margin-bottom: 1rem;
+      text-wrap: balance;
+      max-width: 32ch;
+    }
+
+    .btn-primary, .btn-secondary {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.87rem;
+      letter-spacing: 0.01em;
+      padding: 0.86rem 1.1rem;
+      border-radius: 11px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary::after, .btn-secondary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover::after, .btn-secondary:hover::after {
+      left: 150%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #050811;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 
+        0 6px 18px rgba(245, 158, 11, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 10px 24px rgba(245, 158, 11, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, rgba(230, 198, 135, 0.14) 0%, rgba(230, 198, 135, 0.06) 100%);
+      color: var(--gold-bright);
+      border: 1px solid rgba(230, 198, 135, 0.48);
+      box-shadow: 
+        0 4px 14px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(180deg, rgba(230, 198, 135, 0.22) 0%, rgba(230, 198, 135, 0.1) 100%);
+      border-color: var(--gold-bright);
+      box-shadow: 
+        0 8px 20px rgba(230, 198, 135, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary.copied {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #6ee7b7;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+    }
+
+    .note {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 1.15rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-wrap: balance;
+    }
+
+    .legal-entity {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      opacity: 0.75;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="pay-card">
+    <span class="kicker">Books &amp; Tip Jar</span>
+
+    <svg class="crest" width="62" height="44" viewBox="0 0 64 46" fill="none" xmlns="http://w3.org" aria-hidden="true">
+      <circle cx="32" cy="23" r="15" stroke="#e6c687" stroke-opacity="0.35" stroke-dasharray="2.5 2.5" />
+      <ellipse cx="32" cy="23" rx="26" ry="8" transform="rotate(-16 32 23)" stroke="#fcd34d" stroke-width="1.4" />
+      <circle cx="32" cy="23" r="4.5" fill="#fcd34d" />
+      <circle cx="53" cy="17" r="2.2" fill="#f8fafc" />
+    </svg>
+
+    <h1>
+      <span>The Moore</span>
+      <span>Signal Archive<sup class="tm">™</sup></span>
+    </h1>
+
+    <div class="option-box">
+      <span class="option-label">01 &bull; Official Print Catalog</span>
+      <p class="option-desc">Pocket guides, comics &amp; poetry shipped direct via Amazon.</p>
+      <a href="https://www.amazon.com/stores/author/B0GHSYZ1FL/allbooks" rel="noopener noreferrer" class="btn-primary">
+        Browse Books on Amazon <span>&nearr;</span>
+      </a>
+    </div>
+
+    <div class="option-box">
+      <span class="option-label">02 &bull; Buy Me a Slice of Pizza (Zelle&reg;)</span>
+      <p class="option-desc">Optional tip jar funding pizza, art supplies &amp; studio whims.</p>
+      <button type="button" class="btn-secondary" id="copyZelleBtn" onclick="copyZelle()">
+        Copy Zelle&reg; Email
+      </button>
+    </div>
+
+    <p class="note">
+      THE MOORE SIGNAL ARCHIVE LLC &bull; GLASTONBURY, CT</span>
+      Tips are voluntary gifts and are not tax-deductible.
+    </p>
+  </div>
+
+  <script>
+    function copyZelle() {
+      const addr = "themoorearchive@proton.me";
+      const btn = document.getElementById("copyZelleBtn");
+      
+      const showSuccess = () => {
+        btn.classList.add("copied");
+        btn.textContent = "✓ Copied: " + addr;
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = "Copy Zelle® Email";
+        }, 3000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(showSuccess);
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = addr;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (err) {
+          console.error('Copy failed', err);
+        }
+        document.body.removeChild(textArea);
+      }
+    }
+  </script>
+</body>
+</html>
