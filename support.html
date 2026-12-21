@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Books &amp; Tips — The Moore Signal Archive™</title>
+  <title>Support — The Moore Signal Archive™</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -85,7 +85,6 @@
       filter: drop-shadow(0 0 12px rgba(252, 211, 77, 0.2));
     }
 
-    /* Clean 2-word stacked title */
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 2.25rem;
@@ -227,11 +226,40 @@
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
     }
 
+    .social-row {
+      margin-top: 1.15rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .biosite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(230, 198, 135, 0.06);
+      border: 1px solid rgba(230, 198, 135, 0.24);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .biosite-pill:hover {
+      background: rgba(230, 198, 135, 0.14);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
     .note {
       font-size: 0.68rem;
       color: var(--muted);
       line-height: 1.55;
-      margin-top: 1.15rem;
+      margin-top: 1rem;
       padding-top: 0.9rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       text-wrap: balance;
@@ -250,7 +278,7 @@
 </head>
 <body>
   <div class="pay-card">
-    <span class="kicker">Books &amp; Tip Jar</span>
+    <span class="kicker">Support the Press</span>
 
     <svg class="crest" width="62" height="44" viewBox="0 0 64 46" fill="none" xmlns="http://w3.org" aria-hidden="true">
       <circle cx="32" cy="23" r="15" stroke="#e6c687" stroke-opacity="0.35" stroke-dasharray="2.5 2.5" />
@@ -265,24 +293,33 @@
     </h1>
 
     <div class="option-box">
-      <span class="option-label">01 &bull; Official Print Catalog</span>
+      <span class="option-label">Official Print Catalog</span>
       <p class="option-desc">Pocket guides, comics &amp; poetry shipped direct via Amazon.</p>
       <a href="https://www.amazon.com/stores/author/B0GHSYZ1FL/allbooks" rel="noopener noreferrer" class="btn-primary">
-        Browse Books on Amazon <span>&nearr;</span>
+        Explore Print Catalog <span>&nearr;</span>
       </a>
     </div>
 
     <div class="option-box">
-      <span class="option-label">02 &bull; Buy Me a Slice of Pizza (Zelle&reg;)</span>
-      <p class="option-desc">Optional tip jar funding pizza, art supplies &amp; studio whims.</p>
+      <span class="option-label">Studio Tip Jar &bull; Zelle&reg;</span>
+      <p class="option-desc">Thank you for supporting the creator behind the work.</p>
       <button type="button" class="btn-secondary" id="copyZelleBtn" onclick="copyZelle()">
         Copy Zelle&reg; Email
       </button>
     </div>
 
+    <div class="social-row">
+      <a href="https://bio.site/mooresignal" rel="noopener noreferrer" class="biosite-pill" aria-label="Visit Bio Site">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+        </svg>
+        <span>bio.site/mooresignal &nearr;</span>
+      </a>
+    </div>
+
     <p class="note">
       THE MOORE SIGNAL ARCHIVE LLC &bull; GLASTONBURY, CT</span>
-      Tips are voluntary gifts and are not tax-deductible.
+      Contributions are voluntary gifts and are not tax-deductible.
     </p>
   </div>
 
@@ -299,6 +336,8 @@
           btn.textContent = "Copy Zelle® Email";
         }, 3000);
       };
+
+
 
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(addr).then(showSuccess);
