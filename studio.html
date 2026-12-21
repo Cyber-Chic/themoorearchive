@@ -1154,9 +1154,16 @@
     </footer>
     
   </div>
-  <a href="https://bio.site/mooresignal" aria-label="Return to The Moore Signal" style="
+
+  
+<style>
+  body {
+    padding-top: max(56px, env(safe-area-inset-top, 56px)) !important;
+  }
+</style>
+<a href="https://bio.site/mooresignal" aria-label="Return to The Moore Signal" style="
   position: fixed;
-  top: 14px;
+  top: max(14px, env(safe-area-inset-top, 14px));
   left: 14px;
   z-index: 9999;
   display: inline-flex;
@@ -1176,8 +1183,9 @@
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 ">
-  &larr; Hub
+  &larr; Home
 </a>
+
 
 </body>
 </html>
